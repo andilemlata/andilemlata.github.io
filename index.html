@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andile Mlata - Senior Software Developer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Courier New', monospace;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f8f8;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 0;
+            color: #333;
+            background: white;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            border: 2px solid #333;
+            background-image: url('profile.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: transform 0.2s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.02);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+            font-weight: 400;
+            color: #333;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #333;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            font-size: 0.9em;
+        }
+
+        .contact-item:hover {
+            color: #000;
+        }
+
+        .main-content {
+            background: white;
+            border: 1px solid #ddd;
+            overflow: hidden;
+            margin-top: 0;
+            position: relative;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 400;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .tab-button.active {
+            background: #f8f8f8;
+            color: #000;
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #333;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            color: #333;
+            position: relative;
+            padding-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 1px;
+            background: #333;
+        }
+
+        .experience-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #fafafa;
+            border: 1px solid #eee;
+            border-left: 3px solid #333;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .job-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .company {
+            font-size: 1em;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .date {
+            background: #333;
+            color: white;
+            padding: 4px 8px;
+            font-size: 0.8em;
+            font-weight: 400;
+        }
+
+        .job-description {
+            color: #555;
+            font-size: 0.9em;
+        }
+
+        .job-description ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .job-description li {
+            margin-bottom: 8px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background: #fafafa;
+            padding: 20px;
+            border: 1px solid #eee;
+        }
+
+        .skill-category h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1em;
+            font-weight: 600;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-tag {
+            background: #333;
+            color: white;
+            padding: 4px 8px;
+            font-size: 0.8em;
+            font-weight: 400;
+        }
+
+        .education-item {
+            background: #fafafa;
+            padding: 20px;
+            border: 1px solid #eee;
+            margin-bottom: 20px;
+            border-left: 3px solid #333;
+        }
+
+        .degree {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .university {
+            color: #666;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        .achievements {
+            margin-top: 15px;
+        }
+
+        .achievements ul {
+            margin-left: 20px;
+        }
+
+        .achievements li {
+            margin-bottom: 5px;
+            color: #555;
+            font-size: 0.9em;
+        }
+
+        .certificate {
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            padding: 12px;
+            margin-top: 15px;
+        }
+
+        .certificate-title {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2em;
+            }
+
+            .contact-info {
+                gap: 15px;
+            }
+
+            .tab-button {
+                padding: 15px 10px;
+                font-size: 14px;
+            }
+
+            .tab-content {
+                padding: 25px;
+            }
+
+            .job-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="profile-img"></div>
+        <h1>Andile Mlata</h1>
+        <p class="subtitle">Senior Software Developer</p>
+        <div class="contact-info">
+            <a href="https://www.linkedin.com/in/andile-mlata-95383b115/" target="_blank" class="contact-item">
+                <i class="fab fa-linkedin"></i>
+                LinkedIn Profile
+            </a>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                Johannesburg, South Africa
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="nav-tabs">
+            <button class="tab-button active" onclick="showTab('experience')">Experience</button>
+            <button class="tab-button" onclick="showTab('skills')">Skills</button>
+            <button class="tab-button" onclick="showTab('education')">Education</button>
+        </div>
+
+        <div id="experience" class="tab-content active">
+            <h2 class="section-title">Work Experience</h2>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Senior Software Developer</div>
+                        <div class="company">Daemon Consultancy</div>
+                    </div>
+                    <div class="date">April 2024 - Present</div>
+                </div>
+                <div class="job-description">
+                    <p>Currently working as a Senior Software Developer, contributing to innovative software solutions and leading development initiatives.</p>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Full Stack DevOps Consultant</div>
+                        <div class="company">BMW</div>
+                    </div>
+                    <div class="date">July 2023 - April 2024</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Built and maintained Quarkus services</li>
+                        <li>Implemented Kafka Streams integration</li>
+                        <li>Integrated with SAP Services</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Senior Developer</div>
+                        <div class="company">Capitec Bank</div>
+                    </div>
+                    <div class="date">February 2022 - July 2023</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Built Credit Loan Management System for Business Banking</li>
+                        <li>Developed integration services with Spring Boot, Hibernate, Flyway</li>
+                        <li>Integrated with Salesforce APIs</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Software Developer</div>
+                        <div class="company">Momentum CES</div>
+                    </div>
+                    <div class="date">August 2020 - February 2022</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Led team transition from JEE to Spring Boot</li>
+                        <li>Maintained legacy JEE applications</li>
+                        <li>Built frontend applications in Angular</li>
+                        <li>Mentored junior developers</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Software Developer</div>
+                        <div class="company">BBD</div>
+                    </div>
+                    <div class="date">June 2019 - July 2020</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Built serverless services for Standard Bank Trade Platform</li>
+                        <li>Worked with Spring Boot, Java 8, AWS (RDS, Lambda, Cognito, SQS, SES), Go, React</li>
+                        <li>Developed event-based communications service for emails and SMS</li>
+                        <li>Created REST service to integrate with Standard Bank e-market trader SOAP service</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Software Developer</div>
+                        <div class="company">Discovery Health</div>
+                    </div>
+                    <div class="date">October 2017 - June 2019</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Built service layer applications in Spring Boot using microservice architecture</li>
+                        <li>Developed Family History Tool for health predictions</li>
+                        <li>Created Breast Cancer prediction tool</li>
+                        <li>Built CRUD applications for patient allergies management</li>
+                        <li>Contributed to HealthID flagship project</li>
+                        <li>Implemented e2e automated tests using Selenium and Protractor</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Developer (Intern)</div>
+                        <div class="company">Dynamic Visual Technologies</div>
+                    </div>
+                    <div class="date">February 2016 - October 2017</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Completed 6 months upskilling on Java, Spring Boot and AngularJS</li>
+                        <li>Worked as an intern at Discovery for 6 months</li>
+                        <li>Acquired Java SE 7 OCA Certificate</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="skills" class="tab-content">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><i class="fas fa-code"></i> Programming & Frameworks</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Java 8</span>
+                        <span class="skill-tag">Spring MVC</span>
+                        <span class="skill-tag">Spring Boot</span>
+                        <span class="skill-tag">Quarkus</span>
+                        <span class="skill-tag">JEE</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Angular</span>
+                        <span class="skill-tag">AngularJS</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3><i class="fas fa-database"></i> Data & Integration</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Apache Kafka</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">Hibernate</span>
+                        <span class="skill-tag">Jdbi3</span>
+                        <span class="skill-tag">Flyway</span>
+                        <span class="skill-tag">SOAP</span>
+                        <span class="skill-tag">REST</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3><i class="fas fa-cloud"></i> Cloud & DevOps</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">Lambda</span>
+                        <span class="skill-tag">SQS</span>
+                        <span class="skill-tag">SNS</span>
+                        <span class="skill-tag">RDS</span>
+                        <span class="skill-tag">S3</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Jenkins</span>
+                        <span class="skill-tag">ArgoCD</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3><i class="fas fa-tools"></i> Development Tools</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Maven</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">BitBucket</span>
+                        <span class="skill-tag">GitLab</span>
+                        <span class="skill-tag">JUnit</span>
+                        <span class="skill-tag">Cucumber</span>
+                        <span class="skill-tag">Grafana</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3><i class="fas fa-users"></i> Business Tools</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Slack</span>
+                        <span class="skill-tag">Trello</span>
+                        <span class="skill-tag">Jira</span>
+                        <span class="skill-tag">Confluence</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="education" class="tab-content">
+            <h2 class="section-title">Education & Certifications</h2>
+
+            <div class="education-item">
+                <div class="degree">B.Sc. in Computer Science with Information Technology</div>
+                <div class="university">University of KwaZulu-Natal</div>
+                <div class="date">2015</div>
+
+                <div class="achievements">
+                    <h4>Key Projects:</h4>
+                    <ul>
+                        <li>Completed a POS system for a local restaurant using Bootstrap, JavaScript, MySQL and .NET technologies</li>
+                        <li>Implemented a 3D game using C++ and OpenGL libraries</li>
+                    </ul>
+                </div>
+
+                <div class="certificate">
+                    <div class="certificate-title">
+                        <i class="fas fa-certificate"></i> Java SE 7 OCA (Oracle Certified Associate)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showTab(tabName) {
+        // Hide all tab contents
+        const tabContents = document.querySelectorAll('.tab-content');
+        tabContents.forEach(tab => {
+            tab.classList.remove('active');
+        });
+
+        // Remove active class from all buttons
+        const tabButtons = document.querySelectorAll('.tab-button');
+        tabButtons.forEach(button => {
+            button.classList.remove('active');
+        });
+
+        // Show selected tab content
+        document.getElementById(tabName).classList.add('active');
+
+        // Add active class to clicked button
+        event.target.classList.add('active');
+    }
+
+    // Add smooth scrolling for better UX
+    document.addEventListener('DOMContentLoaded', function() {
+        const profileImg = document.querySelector('.profile-img');
+        profileImg.addEventListener('click', function() {
+            this.style.transform = 'rotate(360deg)';
+            setTimeout(() => {
+                this.style.transform = 'rotate(0deg)';
+            }, 1000);
+        });
+    });
+</script>
+</body>
+</html>
